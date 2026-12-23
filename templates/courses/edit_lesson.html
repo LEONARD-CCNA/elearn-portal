@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% load parts %}{% block title %}{{ lesson.title|default:"New lesson" }}{% endblock %}
+{% block content %}<p><a href="{% url 'edit_course' course.pk %}">{{ course.title }}</a></p><h1>{{ lesson.title|default:"New lesson" }}</h1>
+<form method="post" enctype="multipart/form-data" action="{% if lesson.pk %}{% url 'edit_lesson' lesson.pk %}{% endif %}" class="card narrow">{% csrf_token %}{{ form.as_div }}<button>Save lesson</button></form>
+{% if lesson.pk %}<section class="card"><h2>Quiz</h2>{% for q in lesson.questions.all %}<div><p><strong>{{ q.text }}</strong> {% part_buttons "question" q %}</p><ul>{% for c in q.choices.all %}<li>{{ c.text }}{% if c.correct %}<span class="tag">Right</span>{% endif %}</li>{% endfor %}</ul></div>{% empty %}<p>No questions yet. Without any, the lesson has no quiz.</p>{% endfor %}</section>
+<form method="post" action="{% url 'add_question' lesson.pk %}" class="card narrow"><h2>Add a question</h2>{% csrf_token %}{{ question_form.as_div }}<button>Add question</button></form>{% endif %}{% endblock %}

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+{% if mine %}<h1>Your courses</h1><div class="grid">{% for e in mine %}{% with p=e.percent %}<article class="card"><h2><a href="{{ e.course.get_absolute_url }}">{{ e.course.title }}</a></h2><progress max="100" value="{{ p }}" aria-label="Progress in {{ e.course.title }}"></progress><p>{% if e.finished_at %}Finished. <a href="{% url 'certificate' e.code %}">Your certificate</a>{% else %}{{ p }}% done{% endif %}</p></article>{% endwith %}{% endfor %}</div>{% endif %}
+<h1>All courses</h1>
+<form class="search"><input name="q" type="search" value="{{ query }}" aria-label="Search courses" placeholder="Search"><button>Search</button></form>
+<div class="grid">{% for c in courses %}<article class="card"><h2><a href="{{ c.get_absolute_url }}">{{ c.title }}</a></h2><p>{{ c.summary }}</p><p class="soft">{{ c.teacher.name }} · {{ c.size }} lesson{{ c.size|pluralize }}</p></article>{% empty %}<p>{% if query %}Nothing matches “{{ query }}”.{% else %}There are no courses yet.{% endif %}</p>{% endfor %}</div>
+{% endblock %}

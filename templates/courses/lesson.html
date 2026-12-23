@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load static %}{% block title %}{{ lesson.title }}{% endblock %}
+{% block content %}
+<p><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></p>
+<div class="split"><div>
+<h1>{{ lesson.title }}</h1>
+{% if lesson.video %}
+<video id="video" controls playsinline preload="metadata" src="{% url 'video' lesson.pk %}" data-report="{% url 'report' lesson.pk %}" data-position="{{ progress.position|default:0|stringformat:'.2f' }}" data-token="{{ csrf_token }}"></video>
+{% if progress %}<p id="watched" class="soft" role="status">{% if progress.has_watched %}You have watched this video.{% else %}{% widthratio progress.watched_share 1 100 %}% watched{% endif %}</p>{% endif %}
+<script src="{% static 'player.js' %}"></script>
+{% endif %}
+{{ lesson.text|linebreaks }}
+{% if quiz and progress %}<form method="post" action="{% url 'answer' lesson.pk %}" class="card quiz"><h2>Quiz</h2>{% if progress.best_score is not None %}<p class="soft">Your best score is {{ progress.best_score }}%. You need {{ lesson.pass_mark }}%.</p>{% endif %}{% csrf_token %}{{ quiz.as_div }}<button>Check my answers</button></form>
+{% elif progress and not lesson.video and not progress.done_at %}<form method="post" action="{% url 'mark_read' lesson.pk %}">{% csrf_token %}<button>I have read this</button></form>{% endif %}
+<p class="pager">{% if before %}<a href="{{ before.get_absolute_url }}">← {{ before.title }}</a>{% endif %}<span></span>{% if after %}<a href="{{ after.get_absolute_url }}">{{ after.title }} →</a>{% endif %}</p>
+</div>
+<nav class="card" aria-label="Lessons"><ol class="lessons">{% for l in lessons %}<li><a href="{{ l.get_absolute_url }}"{% if l == lesson %} aria-current="page"{% endif %}>{{ l.title }}</a>{% if l.pk in done %}<span class="tag">Done</span>{% endif %}</li>{% endfor %}</ol>
+{% if progress.enrolment.finished_at %}<a class="button" href="{% url 'certificate' progress.enrolment.code %}">Your certificate</a>{% endif %}</nav></div>
+{% endblock %}

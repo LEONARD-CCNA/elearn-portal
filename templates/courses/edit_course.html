@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% load parts %}{% block title %}Edit {{ course.title }}{% endblock %}
+{% block content %}<p><a href="{% url 'teach' %}">Your courses</a></p><h1>{{ course.title }}</h1>
+<div class="row"><form method="post" action="{% url 'publish' course.pk %}">{% csrf_token %}<button>{% if course.published %}Hide from students{% else %}Publish{% endif %}</button></form><a class="button quiet" href="{{ course.get_absolute_url }}">See it as listed</a><a class="button quiet" href="{% url 'students' course.pk %}">Students</a></div>
+{% for m in modules %}<section class="card"><h2>{{ m.title }} {% part_buttons "module" m %}</h2><ul class="lessons">{% for l in m.lessons.all %}<li><a href="{% url 'edit_lesson' l.pk %}">{{ l.title }}</a>{% part_buttons "lesson" l %}</li>{% endfor %}</ul><a href="{% url 'new_lesson' m.pk %}">Add a lesson to {{ m.title }}</a></section>{% endfor %}
+<form method="post" action="{% url 'add_module' course.pk %}" class="card narrow"><h2>Add a module</h2>{% csrf_token %}{{ module_form.as_div }}<button>Add</button></form>
+<form method="post" class="card narrow"><h2>About the course</h2>{% csrf_token %}{{ form.as_div }}<button>Save</button></form>{% endblock %}

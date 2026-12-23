@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Teach{% endblock %}
+{% block content %}<h1>Your courses</h1>
+<div class="grid">{% for c in courses %}<article class="card"><h2><a href="{% url 'edit_course' c.pk %}">{{ c.title }}</a></h2><p class="soft">{{ c.size }} lesson{{ c.size|pluralize }} · {{ c.joined }} student{{ c.joined|pluralize }} · {% if c.published %}Published{% else %}Hidden{% endif %}</p></article>{% empty %}<p>You have no courses yet.</p>{% endfor %}</div>
+<form method="post" class="card narrow"><h2>Start a course</h2>{% csrf_token %}{{ form.as_div }}<button>Create</button></form>{% endblock %}

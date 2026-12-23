@@ -1,0 +1,10 @@
+[tool.ruff]
+line-length = 180
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S"]
+ignore = ["S101", "S105", "S106", "S308", "DJ012"]
+
+[tool.ruff.lint.per-file-ignores]
+"courses/management/commands/demo.py" = ["E501"]

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<h1>{{ course.title }}</h1><p class="soft">By {{ course.teacher.name }}{% if not course.published %} · Not published{% endif %}</p>
+{{ course.description|linebreaks }}
+{% if owner %}<a class="button" href="{% url 'edit_course' course.pk %}">Edit this course</a>
+{% elif enrolment.finished_at %}<p>You have finished this course. <a class="button" href="{% url 'certificate' enrolment.code %}">See your certificate</a></p>
+{% else %}<form method="post" action="{% url 'enrol' course.pk %}">{% csrf_token %}<button>{% if enrolment %}Carry on{% else %}Join this course{% endif %}</button></form>{% endif %}
+{% for m in modules %}<section class="card"><h2>{{ m.title }}</h2><ul class="lessons">{% for l in m.lessons.all %}<li>{% if enrolment or owner %}<a href="{{ l.get_absolute_url }}">{{ l.title }}</a>{% else %}{{ l.title }}{% endif %}{% if l.pk in done %}<span class="tag">Done</span>{% endif %}</li>{% endfor %}</ul></section>{% endfor %}
+{% endblock %}

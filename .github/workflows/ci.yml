@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13', cache: pip }
+      - run: pip install -r requirements.txt ruff
+      - run: ruff check .
+      - run: python manage.py makemigrations --check
+      - run: python manage.py test
+      - run: DEBUG=0 SECRET_KEY=$(python -c 'import secrets; print(secrets.token_hex(50))') ALLOWED_HOSTS=example.com python manage.py check --deploy
+      - run: npm ci && npm test
+        working-directory: e2e
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with: { name: shots, path: e2e/shots, retention-days: 60 }

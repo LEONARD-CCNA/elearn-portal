@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Certificate{% endblock %}
+{% block content %}<section class="card certificate"><p>This is to say that</p><h1>{{ enrolment.student.name }}</h1><p>finished every lesson of</p><h2>{{ enrolment.course.title }}</h2><p>taught by {{ enrolment.course.teacher.name }}, on {{ enrolment.finished_at|date:"j F Y" }}.</p><p class="soft">Certificate {{ enrolment.code }}. Anyone can check it at this page’s address.</p></section>{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Students{% endblock %}
+{% block content %}<p><a href="{% url 'edit_course' course.pk %}">{{ course.title }}</a></p><h1>Students</h1>
+{% if rows %}<section class="card"><table><thead><tr><th>Name</th><th>Email</th><th>Joined</th><th>Lessons done</th><th>Finished</th></tr></thead><tbody>{% for e in rows %}<tr><td>{{ e.student.name }}</td><td>{{ e.student.email }}</td><td>{{ e.joined_at|date:"j M Y" }}</td><td>{{ e.done }} of {{ lessons }}</td><td>{{ e.finished_at|date:"j M Y"|default:"Not yet" }}</td></tr>{% endfor %}</tbody></table></section><a class="button quiet" href="?format=csv">Download as CSV</a>{% else %}<p>Nobody has joined yet.</p>{% endif %}{% endblock %}

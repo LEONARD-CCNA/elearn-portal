@@ -1,0 +1,1 @@
+<span class="parts">{% for action, sign in actions %}<form method="post" action="{% url 'change_part' kind part.pk action %}">{% csrf_token %}<button class="quiet" aria-label="{{ action|capfirst }}: {{ part }}">{{ sign }}</button></form>{% endfor %}</span>
